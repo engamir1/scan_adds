@@ -1,0 +1,114 @@
+:root {
+    --primary-color: #0d6efd;
+    --bg-color: #f8f9fa;
+    --border-color: #dee2e6;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 { margin: 0; font-size: 1.5rem; color: #333; }
+p { margin: 5px 0 0; color: #777; font-size: 0.9rem; }
+
+/* Table Styles */
+.table-wrapper {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+}
+
+th {
+    background: #eef1f5;
+    text-align: right;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #444;
+    border-bottom: 2px solid #ddd;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+tr:hover { background-color: #f9fcff; }
+
+/* Components */
+.page-link { color: var(--primary-color); text-decoration: none; font-weight: bold; }
+.sub-text { font-size: 0.75rem; color: #888; }
+.headline { font-weight: 600; margin-bottom: 4px; font-size: 0.95rem; }
+.creative-box { font-size: 0.85rem; color: #555; max-height: 60px; overflow: hidden; }
+
+.thumb-img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; transition: 0.2s; }
+.thumb-img:hover { transform: scale(1.5); }
+
+.status-dot { font-size: 0.8rem; font-weight: 600; }
+.status-dot.green { color: #198754; }
+.status-dot.red { color: #dc3545; }
+
+.cta-badge {
+    background: #e9ecef;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #495057;
+    white-space: nowrap;
+}
+
+.action-btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 6px 12px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+.action-btn:hover { background: #0b5ed7; }
+
+/* Controls */
+.upload-btn {
+    background: #212529;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.export-btn {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.filters-section {
+    display: flex; gap: 15px; margin-bottom: 15px; align-items: center;
+}
+#searchInput {
+    padding: 10px; border: 1px solid #ddd; border-radius: 5px; width: 300px;
+}

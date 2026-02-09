@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 FB Ad Analyzer Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>🔥 FB Ad Analyzer Pro</h1>
+            <p>تحليل الإعلانات واستخراج Buyer Persona</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <h2>🎯 ابدأ البحث</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="keyword">الكلمة المفتاحية</label>
+                    <input type="text" id="keyword" placeholder="مثال: فانوس رمضان" autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="country">الدولة</label>
+                    <select id="country">
+                        <option value="EG">مصر 🇪🇬</option>
+                        <option value="SA">السعودية 🇸🇦</option>
+                        <option value="AE">الإمارات 🇦🇪</option>
+                        <option value="US">أمريكا 🇺🇸</option>
+                        <option value="GB">بريطانيا 🇬🇧</option>
+                        <option value="DE">ألمانيا 🇩🇪</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="limit">عدد الإعلانات</label>
+                    <input type="number" id="limit" value="20" min="1" max="100">
+                </div>
+                <div class="form-group">
+                    <button id="startBtn" onclick="startScraping()">🚀 ابدأ السحب</button>
+                </div>
+            </div>
+            
+            <!-- Progress -->
+            <div id="progressContainer" class="progress-container" style="display:none;">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="progressText">جاري التحميل...</p>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div id="statsContainer" class="stats-container" style="display:none;">
+            <div class="stat-card">
+                <span class="stat-number" id="totalAds">0</span>
+                <span class="stat-label">إجمالي الإعلانات</span>
+            </div>
+            <div class="stat-card highlight">
+                <span class="stat-number" id="highPerformers">0</span>
+                <span class="stat-label">🔥 إعلانات ناجحة (+7 أيام)</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="activeAds">0</span>
+                <span class="stat-label">إعلانات نشطة</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="uniquePages">0</span>
+                <span class="stat-label">صفحات مختلفة</span>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div id="filtersContainer" class="filters-section" style="display:none;">
+            <input type="text" id="searchInput" placeholder="🔍 بحث في النتائج..." onkeyup="applyFilters()">
+            <select id="statusFilter" onchange="applyFilters()">
+                <option value="">كل الحالات</option>
+                <option value="active">نشط فقط</option>
+                <option value="inactive">غير نشط</option>
+            </select>
+            <select id="performerFilter" onchange="applyFilters()">
+                <option value="">كل الإعلانات</option>
+                <option value="high">🔥 ناجحة (+7 أيام)</option>
+            </select>
+        </div>
+
+        <!-- Results Table -->
+        <div id="tableContainer" class="table-wrapper" style="display:none;">
+            <table id="adsTable">
+                <thead>
+                    <tr>
+                        <th width="3%">#</th>
+                        <th width="12%">الصفحة</th>
+                        <th width="15%">العنوان / الحالة</th>
+                        <th width="20%">النص الإعلاني</th>
+                        <th width="8%">الميديا</th>
+                        <th width="8%">المنصات</th>
+                        <th width="8%">CTA</th>
+                        <th width="10%">التاريخ / المدة</th>
+                        <th width="8%">Impressions</th>
+                        <th width="8%">الرابط</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+            <h2>👋 مرحباً!</h2>
+            <p>أدخل كلمة البحث واضغط "ابدأ السحب" لبدء تحليل الإعلانات</p>
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

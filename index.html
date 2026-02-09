@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحليل إعلانات فيسبوك 📊</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>💎 FB Ads Crystal Dashboard</h1>
+            <p>عرض تفصيلي لجميع البيانات المستخرجة (13 معلومة)</p>
+        </div>
+        <div class="controls">
+            <label for="csvFile" class="upload-btn">
+                📂 اختر ملف CSV للتحليل
+                <input type="file" id="csvFile" accept=".csv" onchange="loadFile()">
+            </label>
+            <button onclick="exportVisible()" class="export-btn">📥 تصدير</button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Filters (Simplified) -->
+        <div class="filters-section">
+            <input type="text" id="searchInput" placeholder="بحث شامل..." onkeyup="applyFilters()">
+            <div id="countDisplay" style="font-weight:bold; color:var(--primary-color);">0 إعلان</div>
+        </div>
+
+        <!-- Detailed Table -->
+        <div class="table-wrapper">
+            <table id="adsTable">
+                <thead>
+                    <tr>
+                        <th width="5%">#</th>
+                        <th width="15%">1. الصفحة (Page)</th>
+                        <th width="20%">2. تفاصيل (Headline/Status)</th>
+                        <th width="15%">3. النص (Creative)</th>
+                        <th width="8%">4. ميديا</th>
+                        <th width="8%">5. تفاعلات</th>
+                        <th width="10%">6. المنصات</th>
+                        <th width="8%">7. CTA</th>
+                        <th width="10%">8. التواريخ</th>
+                        <th width="8%">9. الظهور (Impressions)</th>
+                        <th width="8%">10. الرابط</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="11" style="text-align:center; padding: 30px; color: #666;">
+                            <h3>👈 قم برفع ملف CSV الجديد لعرض الأعمدة</h3>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الإعلان - {{ ad.page_name }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1877f2;
+            --primary-dark: #1565c0;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --gold: #fbbf24;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--card-bg);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+        
+        .back-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .header h1 {
+            flex: 1;
+            font-size: 1.5rem;
+        }
+        
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-header h2 {
+            font-size: 1.1rem;
+            color: var(--gold);
+        }
+        
+        .card-header .icon {
+            font-size: 1.5rem;
+        }
+        
+        /* Advertiser Section */
+        .advertiser-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .advertiser-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .advertiser-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .advertiser-details .page-id {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .info-item {
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+        
+        .info-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-item .value {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+        
+        .status-inactive {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        
+        /* Creative Section */
+        .creative-text {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+            line-height: 1.8;
+            font-size: 1rem;
+            white-space: pre-wrap;
+            border-right: 4px solid var(--primary);
+        }
+        
+        /* Media Preview */
+        .media-preview {
+            margin-top: 1.5rem;
+        }
+        
+        .media-preview img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .no-media {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .cta-button {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(24, 119, 242, 0.3);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Platforms */
+        .platforms-list {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .platform-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(24, 119, 242, 0.2);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Headline */
+        .headline-preview {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--gold), #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer Stats */
+        .footer-stats {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-card .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-card .label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+        
+        @media (max-width: 600px) {
+            .footer-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <a href="/" class="back-btn">
+                ◀ العودة للقائمة
+            </a>
+            <h1>📊 تفاصيل الإعلان</h1>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Left Column: Advertiser & Ad Info -->
+            <div>
+                <div class="card" style="margin-bottom: 20px; text-align: center;">
+                    <a href="/api/ad/{{ ad.ad_id }}" download="ad_{{ ad.ad_id }}.json" class="btn primary" style="width: 100%; justify-content: center; text-decoration: none;">
+                        💾 تحميل بيانات الإعلان (JSON)
+                    </a>
+                </div>
+                <!-- Advertiser Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">👤</span>
+                        <h2>معلومات المعلن</h2>
+                    </div>
+                    
+                    <div class="advertiser-info">
+                        <div class="advertiser-avatar">
+                            {{ ad.page_name[0] if ad.page_name else '?' }}
+                        </div>
+                        <div class="advertiser-details">
+                            <h3>{{ ad.page_name }}</h3>
+                            <p class="page-id">Library ID: {{ ad.ad_id }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>الحالة</label>
+                            <span class="status-badge {{ 'status-active' if ad.status == 'Active' else 'status-inactive' }}">
+                                {{ '🟢 نشط' if ad.status == 'Active' else '🔴 غير نشط' }}
+                            </span>
+                        </div>
+                        <div class="info-item">
+                            <label>تاريخ البداية</label>
+                            <span class="value" id="headerLaunchDate">{{ ad.launch_date }}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>مدة التشغيل</label>
+                            <span class="value" id="headerDuration">
+                                {{ ad.duration }}
+                                {% if 'day' not in ad.duration.lower() and 'hr' not in ad.duration.lower() and 'min' not in ad.duration.lower() and 'يوم' not in ad.duration and ad.duration != '0' %}
+                                    يوم
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="info-item">
+                            <label>الوصول التقديري</label>
+                            <span class="value">{{ ad.impressions if ad.impressions else 'N/A' }}</span>
+                        </div>
+                        <div class="info-item">
+                            <label>نسخ إعلانية متشابهة</label>
+                            <span class="value">
+                                {% if ad.ad_variations and ad.ad_variations != '1' %}
+                                    <span style="background: #3b82f6; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.85rem; font-weight: 700;">
+                                        {{ ad.ad_variations }}
+                                    </span>
+                                {% else %}
+                                    {{ ad.ad_variations if ad.ad_variations else '1' }}
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Platforms -->
+                    <div style="margin-top: 1.5rem;">
+                        <label style="color: var(--text-secondary); font-size: 0.85rem; display: block; margin-bottom: 0.5rem;">المنصات</label>
+                        <div class="platforms-list" id="platformsList">
+                            {% for platform in ad.platforms.split(',') %}
+                            <span class="platform-tag">
+                                {% if 'Facebook' in platform %}📘{% elif 'Instagram' in platform %}📷{% elif 'Messenger' in platform %}💬{% else %}🌐{% endif %}
+                                {{ platform.strip() }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Actions -->
+                <div class="cta-section">
+                    <a href="https://www.facebook.com/ads/library/?id={{ ad.ad_id }}" target="_blank" class="cta-button">
+                        🔗 عرض في Facebook
+                    </a>
+                    {% if ad.page_url and ad.page_url != 'N/A' %}
+                    <a href="{{ ad.page_url }}" target="_blank" class="cta-button secondary">
+                        📄 زيارة الصفحة
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Right Column: Creative Content -->
+            <div>
+                <!-- Advertiser Info Card (Transparency) -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>ℹ️ معلومات المعلن</h2>
+                        <span class="badge info">Transparency</span>
+                    </div>
+                    <div class="info-grid">
+                        {% if ad.has_transparency %}
+                        <!-- Full Transparency Data Display -->
+                        <div class="full-width" style="direction: rtl; text-align: right; color: #e2e8f0;">
+                            <!-- Page Identity Section -->
+                            <div style="background: linear-gradient(135deg, #1e3a5f, #2d5a87); padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                                <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                                    {% if ad.username and ad.username != 'Unknown' %}
+                                    <span style="background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; font-size: 0.9rem;">🔗 {{ ad.username }}</span>
+                                    {% endif %}
+                                    {% if ad.page_id and ad.page_id != 'Unknown' %}
+                                    <span style="background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; opacity: 0.8;">ID: {{ ad.page_id }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Stats Grid -->
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 15px;">
+                                <div style="background: rgba(34, 197, 94, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #22c55e;">
+                                    <div style="{% if ',' in ad.followers %}font-size: 0.95rem; line-height: 1.4;{% else %}font-size: 1.3rem;{% endif %} font-weight: 700; color: #22c55e;">{{ ad.followers }}</div>
+                                    <div style="font-size: 0.8rem; color: #94a3b8;">👥 المتابعين والحسابات</div>
+                                </div>
+                                <div style="background: rgba(59, 130, 246, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #3b82f6;">
+                                    <div style="font-size: 1.3rem; font-weight: 700; color: #3b82f6;">{{ ad.total_ads }}</div>
+                                    <div style="font-size: 0.8rem; color: #94a3b8;">📊 إجمالي الإعلانات</div>
+                                </div>
+                                <div style="background: rgba(251, 191, 36, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #fbbf24;">
+                                    <div style="font-size: 1.3rem; font-weight: 700; color: #fbbf24;">{{ ad.active_ads }}</div>
+                                    <div style="font-size: 0.8rem; color: #94a3b8;">✅ نشطة</div>
+                                </div>
+                                <div style="background: rgba(168, 85, 247, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #a855f7;">
+                                    <div style="font-size: 1rem; font-weight: 600; color: #a855f7;">{{ ad.category }}</div>
+                                    <div style="font-size: 0.8rem; color: #94a3b8;">🏷️ الفئة</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Details List -->
+                            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <span style="color: #94a3b8;">📅 تاريخ الإنشاء</span>
+                                    <span style="font-weight: 600;">{{ ad.created }}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <span style="color: #94a3b8;">🌍 الموقع</span>
+                                    <span style="font-weight: 600;">{{ ad.location }}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <span style="color: #94a3b8;">🔄 دمج الصفحات</span>
+                                    <span style="font-weight: 600;">{{ ad.merged_count }} مرات</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                    <span style="color: #94a3b8;">📝 تغيير الاسم</span>
+                                    <span style="font-weight: 600;">{{ ad.name_changes }} مرات</span>
+                                </div>
+                            </div>
+                            
+                            {% if ad.video_path %}
+                            <!-- Downloaded Video Section -->
+                            <div style="background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(22,163,74,0.1)); padding: 20px; border-radius: 12px; border: 1px solid rgba(34,197,94,0.3);">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                    <span style="font-size: 1.5rem;">🎬</span>
+                                    <span style="font-weight: 700; color: #22c55e;">الفيديو المحمل</span>
+                                </div>
+                                <video controls style="width: 100%; border-radius: 10px; margin-bottom: 15px; max-height: 300px;">
+                                    <source src="{{ ad.video_path }}" type="video/mp4">
+                                </video>
+                                <a href="{{ ad.video_path }}" download style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                                    ⬇️ تحميل الفيديو
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% elif ad.followers != 'Unknown' or ad.category != 'Unknown' or ad.created != 'Unknown' or ad.location != 'Unknown' %}
+                        <div class="info-item">
+                            <span class="label">👥 المتابعين</span>
+                            <span class="value">{{ ad.followers }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">🏷️ الفئة</span>
+                            <span class="value">{{ ad.category }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">📅 تاريخ الإنشاء</span>
+                            <span class="value">{{ ad.created }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">🌍 الموقع</span>
+                            <span class="value">{{ ad.location }}</span>
+                        </div>
+                        {% else %}
+                        <div id="transparencyPlaceholder" class="full-width" style="text-align: center; padding: 20px; color: #888;">
+                            <p style="margin-bottom: 15px;">📌 بيانات الشفافية غير متوفرة حالياً</p>
+                            <button onclick="fetchTransparencyData('{{ ad.ad_id }}')" 
+                                    id="fetchTransparencyBtn"
+                                    class="btn primary" 
+                                    style="display: inline-flex; gap: 8px; margin-bottom: 10px;">
+                                🔍 جلب بيانات الشفافية (Deep Scrape)
+                            </button>
+                            <p style="font-size: 0.8rem; color: #999;">
+                                سيتم فتح متصفح Chrome لجلب البيانات (قد يستغرق 30 ثانية)
+                            </p>
+                            <div id="transparencyLoading" style="display: none; margin-top: 15px;">
+                                <div class="spinner"></div>
+                                <p>⏳ جاري جلب البيانات...</p>
+                            </div>
+                            <div id="transparencyResult" style="display: none;"></div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <script>
+                async function fetchTransparencyData(adId) {
+                    const btn = document.getElementById('fetchTransparencyBtn');
+                    const loading = document.getElementById('transparencyLoading');
+                    const resultDiv = document.getElementById('transparencyResult');
+                    const placeholder = document.getElementById('transparencyPlaceholder');
+                    
+                    btn.disabled = true;
+                    btn.textContent = '⏳ جاري الجلب...';
+                    loading.style.display = 'block';
+                    
+                    try {
+                        const response = await fetch(`/api/ad/${adId}/transparency`);
+                        const data = await response.json();
+                        
+                        loading.style.display = 'none';
+                        
+                        if (data.success) {
+                            // Update Header Data if improved via deep scrape
+                            if (data.launch_date && data.launch_date !== 'Unknown') {
+                                const launchDateEl = document.getElementById('headerLaunchDate');
+                                if (launchDateEl) launchDateEl.textContent = data.launch_date;
+                            }
+                            if (data.duration && data.duration !== '0') {
+                                const durationEl = document.getElementById('headerDuration');
+                                if (durationEl) {
+                                    let durText = data.duration;
+                                    // Apply "يوم" suffix if it looks like just a number
+                                    if (!durText.toLowerCase().includes('day') && 
+                                        !durText.toLowerCase().includes('hr') && 
+                                        !durText.toLowerCase().includes('min') && 
+                                        !durText.includes('يوم')) {
+                                        durText += ' يوم';
+                                    }
+                                    durationEl.textContent = durText;
+                                }
+                            }
+                            if (data.platforms) {
+                                const platformsList = document.getElementById('platformsList');
+                                if (platformsList) {
+                                    platformsList.innerHTML = data.platforms.split(',').map(p => {
+                                        const platform = p.trim();
+                                        const icon = platform.includes('Facebook') ? '📘' : 
+                                                    platform.includes('Instagram') ? '📷' : 
+                                                    platform.includes('Messenger') ? '💬' : '🌐';
+                                        return `<span class="platform-tag">${icon} ${platform}</span>`;
+                                    }).join('');
+                                }
+                            }
+
+                            // Reset placeholder styles
+                            placeholder.style.textAlign = 'unset';
+                            placeholder.style.color = 'inherit';
+                            placeholder.style.padding = '0';
+                            
+                            // Update videoContainer if video was downloaded
+                            if (data.video_path) {
+                                const videoContainer = document.getElementById('videoContainer');
+                                if (videoContainer) {
+                                    videoContainer.innerHTML = `
+                                        <video controls style="width: 100%; border-radius: 12px; background: rgba(0,0,0,0.3);">
+                                            <source src="${data.video_path}" type="video/mp4">
+                                        </video>
+                                        <div style="margin-top: 10px; text-align: center;">
+                                            <a href="${data.video_path}" download style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                                                ⬇️ تحميل الفيديو
+                                            </a>
+                                        </div>
+                                    `;
+                                }
+                            }
+                            placeholder.innerHTML = `
+                                <div style="direction: rtl; text-align: right;">
+                                    <!-- Page Identity Section -->
+                                    <div style="background: linear-gradient(135deg, #1e3a5f, #2d5a87); padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                                        <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                                            ${data.username !== 'Unknown' ? `<span style="background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; font-size: 0.9rem;">🔗 ${data.username}</span>` : ''}
+                                            ${data.page_id !== 'Unknown' ? `<span style="background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; opacity: 0.8;">ID: ${data.page_id}</span>` : ''}
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Stats Grid -->
+                                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 15px;">
+                                        <div style="background: rgba(34, 197, 94, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #22c55e;">
+                                            <div style="${data.followers.includes(',') ? 'font-size: 0.95rem; line-height: 1.4;' : 'font-size: 1.3rem;'} font-weight: 700; color: #22c55e;">${data.followers}</div>
+                                            <div style="font-size: 0.8rem; color: #94a3b8;">👥 المتابعين والحسابات</div>
+                                        </div>
+                                        <div style="background: rgba(59, 130, 246, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #3b82f6;">
+                                            <div style="font-size: 1.3rem; font-weight: 700; color: #3b82f6;">${data.total_ads}</div>
+                                            <div style="font-size: 0.8rem; color: #94a3b8;">📊 إجمالي الإعلانات</div>
+                                        </div>
+                                        <div style="background: rgba(251, 191, 36, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #fbbf24;">
+                                            <div style="font-size: 1.3rem; font-weight: 700; color: #fbbf24;">${data.active_ads}</div>
+                                            <div style="font-size: 0.8rem; color: #94a3b8;">✅ نشطة</div>
+                                        </div>
+                                        <div style="background: rgba(168, 85, 247, 0.15); padding: 15px; border-radius: 10px; border-right: 3px solid #a855f7;">
+                                            <div style="font-size: 1rem; font-weight: 600; color: #a855f7;">${data.category}</div>
+                                            <div style="font-size: 0.8rem; color: #94a3b8;">🏷️ الفئة</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Details List -->
+                                    <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px;">
+                                        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                            <span style="color: #94a3b8;">📅 تاريخ الإنشاء</span>
+                                            <span style="font-weight: 600;">${data.created}</span>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                        <span style="color: #94a3b8;">🌍 الموقع</span>
+                                        <span style="font-weight: 600;">${data.location}</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                        <span style="color: #94a3b8;">🔄 دمج الصفحات</span>
+                                        <span style="font-weight: 600;">${data.merged_count} مرات</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                        <span style="color: #94a3b8;">📝 تغيير الاسم</span>
+                                        <span style="font-weight: 600;">${data.name_changes} مرات</span>
+                                    </div>
+                                </div>
+                                    
+                                    ${data.video_path ? `
+                                    <!-- Downloaded Video Section -->
+                                    <div style="margin-top: 20px; background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(22,163,74,0.1)); padding: 20px; border-radius: 12px; border: 1px solid rgba(34,197,94,0.3);">
+                                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                                            <span style="font-size: 1.5rem;">🎬</span>
+                                            <span style="font-weight: 700; color: #22c55e;">تم تحميل الفيديو بنجاح!</span>
+                                        </div>
+                                        <video controls style="width: 100%; border-radius: 10px; margin-bottom: 15px; max-height: 300px;">
+                                            <source src="${data.video_path}" type="video/mp4">
+                                        </video>
+                                        <a href="${data.video_path}" download style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                                            ⬇️ تحميل الفيديو
+                                        </a>
+                                    </div>
+                                    ` : (data.video_url ? `
+                                    <!-- Video URL Only (download failed) -->
+                                    <div style="margin-top: 20px; background: rgba(251,191,36,0.15); padding: 15px; border-radius: 10px; border: 1px solid rgba(251,191,36,0.3);">
+                                        <p style="color: #fbbf24; margin-bottom: 10px;">⚠️ تم العثور على الفيديو لكن لم يتم تحميله</p>
+                                        <a href="${data.video_url}" target="_blank" style="color: #3b82f6; word-break: break-all;">🔗 رابط الفيديو</a>
+                                    </div>
+                                    ` : '')}
+                                </div>
+                            `;
+                        } else {
+                            btn.disabled = false;
+                            btn.textContent = '🔍 إعادة المحاولة';
+                            resultDiv.style.display = 'block';
+                            resultDiv.innerHTML = `<p style="color: #dc3545;">❌ فشل الجلب: ${data.error || 'خطأ غير معروف'}</p>`;
+                        }
+                    } catch (error) {
+                        loading.style.display = 'none';
+                        btn.disabled = false;
+                        btn.textContent = '🔍 إعادة المحاولة';
+                        resultDiv.style.display = 'block';
+                        resultDiv.innerHTML = `<p style="color: #dc3545;">❌ خطأ في الاتصال</p>`;
+                    }
+                }
+                </script>
+
+                <!-- Ad Creative Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">📝</span>
+                        <h2>محتوى الإعلان</h2>
+                    </div>
+                    
+                    {% if ad.headline and ad.headline != 'No Headline' %}
+                    <div class="headline-preview">
+                        "{{ ad.headline }}"
+                    </div>
+                    {% endif %}
+                    
+                    {% if ad.cta and ad.cta != 'No CTA' %}
+                    <div style="margin-bottom: 1rem;">
+                        <span style="background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600;">
+                            {{ ad.cta }}
+                        </span>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="creative-text" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 1.1rem; color: #e2e8f0;">
+                        {{ ad.creative_text | replace(ad.page_name, '') | replace('Library ID:', '') | replace('Sponsored', '') }}
+                    </div>
+                    
+                    <!-- Media Preview (Carousel Support) -->
+                    <div class="media-preview">
+                        {% if ad.media_url %}
+                            {% set media_list = ad.media_url.split(',') %}
+                            <div style="display: flex; flex-direction: column; gap: 20px;">
+                            {% for media_item in media_list %}
+                                {% set m_url = media_item.strip() %}
+                                {% if m_url %}
+                                    {% if '.mp4' in m_url or 'video' in m_url %}
+                                        <div class="video-item" style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 10px;">
+                                            <video controls style="width: 100%; border-radius: 8px; max-height: 500px;">
+                                                <source src="{{ m_url }}" type="video/mp4">
+                                                متصفحك لا يدعم تشغيل الفيديو
+                                            </video>
+                                        </div>
+                                    {% else %}
+                                        <div class="image-item" style="background: rgba(0,0,0,0.3); border-radius: 12px; padding: 10px;">
+                                            <img src="{{ m_url }}" alt="Ad Media" style="width: 100%; border-radius: 8px; max-height: 500px; object-fit: contain;">
+                                        </div>
+                                    {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="no-media">🖼️ لا يوجد ميديا متاحة</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Stats -->
+        <div class="footer-stats">
+            <div class="stat-card">
+                <div class="number">{{ ad.duration }}</div>
+                <div class="label">أيام التشغيل</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">{{ ad.platforms.split(',') | length }}</div>
+                <div class="label">منصات</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">{{ ad.impressions if ad.impressions and ad.impressions != 'N/A' else '—' }}</div>
+                <div class="label">الوصول</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">{{ '✅' if ad.status == 'Active' else '⏸️' }}</div>
+                <div class="label">الحالة</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
